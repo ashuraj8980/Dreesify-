@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dressify – Product</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/product.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-logo" onclick="window.location.href='index.html'" style="cursor:pointer">Dressify</div>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="#">Men</a>
+    <a href="#">Women</a>
+    <a href="#">Kids</a>
+    <a href="#">Sale</a>
+  </div>
+  <div class="nav-actions">
+    <button class="cart-btn" onclick="toggleCart()">
+      <i class="fas fa-shopping-bag"></i>
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- CART SIDEBAR -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h3>Your Bag</h3>
+    <button onclick="toggleCart()"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <p class="empty-cart">Your bag is empty</p>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-total">Total: ₹<span id="cartTotal">0</span></div>
+    <button class="checkout-btn" onclick="goToCheckout()">Proceed to Checkout</button>
+  </div>
+</div>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+  <a href="index.html"><i class="fas fa-home"></i> Home</a>
+  <span>/</span>
+  <span id="breadProduct">Product</span>
+</div>
+
+<!-- PRODUCT DETAIL -->
+<section class="product-detail">
+
+  <!-- IMAGE GALLERY -->
+  <div class="gallery-section">
+    <div class="main-img-wrap">
+      <button class="slide-btn prev" onclick="changeSlide(-1)"><i class="fas fa-chevron-left"></i></button>
+      <img id="mainImage" src="" alt="Product" class="main-image"/>
+      <button class="slide-btn next" onclick="changeSlide(1)"><i class="fas fa-chevron-right"></i></button>
+      <div class="slide-counter"><span id="currentSlide">1</span> / <span id="totalSlides">4</span></div>
+    </div>
+    <div class="thumb-row" id="thumbRow"></div>
+  </div>
+
+  <!-- PRODUCT INFO -->
+  <div class="product-info-section">
+    <span class="product-category-tag" id="detailCategory"></span>
+    <h1 class="detail-name" id="detailName"></h1>
+
+    <div class="detail-rating">
+      <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+      <i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+      <span>4.5 (238 reviews)</span>
+    </div>
+
+    <div class="detail-price-box">
+      <span class="detail-actual">₹<span id="detailActual"></span></span>
+      <span class="detail-mrp">₹<span id="detailMrp"></span></span>
+      <span class="detail-off-badge" id="detailOff"></span>
+    </div>
+
+    <p class="detail-desc" id="detailDesc"></p>
+
+    <div class="detail-sizes">
+      <p>Select Size: <a href="#" class="size-guide-link">Size Guide <i class="fas fa-ruler"></i></a></p>
+      <div class="size-grid" id="detailSizes"></div>
+    </div>
+
+    <div class="detail-actions">
+      <button class="btn-cart-lg" onclick="handleCartFromDetail()">
+        <i class="fas fa-bag-shopping"></i> Add to Bag
+      </button>
+      <button class="btn-buy-lg" onclick="handleBuyFromDetail()">
+        <i class="fas fa-bolt"></i> Buy Now
+      </button>
+    </div>
+
+    <div class="detail-perks">
+      <div class="perk"><i class="fas fa-shield-halved"></i><span>100% Authentic</span></div>
+      <div class="perk"><i class="fas fa-rotate-left"></i><span>30-Day Returns</span></div>
+      <div class="perk"><i class="fas fa-truck"></i><span>Free Shipping ₹999+</span></div>
+      <div class="perk"><i class="fas fa-credit-card"></i><span>30% Off Online Pay</span></div>
+    </div>
+  </div>
+</section>
+
+<script src="js/products.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/product.js"></script>
+</body>
+</html>

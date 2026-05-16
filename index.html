@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dressify – Fashion Redefined</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-logo">Dressify</div>
+  <div class="nav-links">
+    <a href="#">Home</a>
+    <a href="#">Men</a>
+    <a href="#">Women</a>
+    <a href="#">Kids</a>
+    <a href="#">Sale</a>
+  </div>
+  <div class="nav-actions">
+    <button class="cart-btn" onclick="toggleCart()">
+      <i class="fas fa-shopping-bag"></i>
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- CART SIDEBAR -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h3>Your Bag</h3>
+    <button onclick="toggleCart()"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <p class="empty-cart">Your bag is empty</p>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-total">Total: ₹<span id="cartTotal">0</span></div>
+    <button class="checkout-btn" onclick="goToCheckout()">Proceed to Checkout</button>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <span class="hero-tag">New Collection 2025</span>
+    <h1>Style That<br/><em>Speaks</em> For You</h1>
+    <p>Premium fashion at prices you'll love. Up to 60% off selected styles.</p>
+    <a href="#catalog" class="hero-cta">Shop Now <i class="fas fa-arrow-right"></i></a>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-badge">UP TO<br/><strong>60%</strong><br/>OFF</div>
+  </div>
+</section>
+
+<!-- OFFER STRIP -->
+<div class="offer-strip">
+  <span>🚚 Free Delivery on orders above ₹999</span>
+  <span>💳 30% Off on Online Payments</span>
+  <span>🔄 Easy 30-Day Returns</span>
+  <span>⭐ Premium Quality Guaranteed</span>
+</div>
+
+<!-- CATALOG -->
+<section class="catalog" id="catalog">
+  <div class="catalog-header">
+    <h2>Featured Collection</h2>
+    <p>Handpicked styles just for you</p>
+  </div>
+  <div class="product-grid" id="productGrid"></div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-brand">
+    <h2>Dressify</h2>
+    <p>Fashion Redefined. Style Reimagined.</p>
+  </div>
+  <div class="footer-links">
+    <h4>Quick Links</h4>
+    <a href="#">About Us</a>
+    <a href="#">Contact</a>
+    <a href="#">Returns</a>
+    <a href="#">Size Guide</a>
+  </div>
+  <div class="footer-contact">
+    <h4>Contact</h4>
+    <p><i class="fas fa-envelope"></i> support@dressify.in</p>
+    <p><i class="fas fa-phone"></i> +91 98765 43210</p>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Dressify. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="js/products.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

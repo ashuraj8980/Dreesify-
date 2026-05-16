@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dressify – Checkout</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/checkout.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-logo" onclick="window.location.href='index.html'" style="cursor:pointer">Dressify</div>
+  <div style="font-size:0.9rem;color:var(--muted)">🔒 Secure Checkout</div>
+</nav>
+
+<div class="checkout-wrapper">
+
+  <!-- LEFT: FORM -->
+  <div class="checkout-form-col">
+
+    <!-- STEP 1: Contact -->
+    <div class="checkout-section">
+      <h2><span class="step-num">1</span> Contact Information</h2>
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name *</label>
+          <input type="text" id="firstName" placeholder="Rahul"/>
+        </div>
+        <div class="form-group">
+          <label>Last Name *</label>
+          <input type="text" id="lastName" placeholder="Sharma"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Phone Number *</label>
+        <input type="tel" id="phone" placeholder="+91 98765 43210" maxlength="13"/>
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" id="email" placeholder="rahul@email.com"/>
+      </div>
+    </div>
+
+    <!-- STEP 2: Address -->
+    <div class="checkout-section">
+      <h2><span class="step-num">2</span> Delivery Address</h2>
+      <div class="form-group">
+        <label>Address Line 1 *</label>
+        <input type="text" id="addr1" placeholder="House No., Street Name"/>
+      </div>
+      <div class="form-group">
+        <label>Address Line 2</label>
+        <input type="text" id="addr2" placeholder="Area, Landmark (optional)"/>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>City *</label>
+          <input type="text" id="city" placeholder="Mumbai"/>
+        </div>
+        <div class="form-group">
+          <label>State *</label>
+          <select id="state">
+            <option value="">Select State</option>
+            <option>Andhra Pradesh</option><option>Arunachal Pradesh</option>
+            <option>Assam</option><option>Bihar</option><option>Chhattisgarh</option>
+            <option>Goa</option><option>Gujarat</option><option>Haryana</option>
+            <option>Himachal Pradesh</option><option>Jharkhand</option>
+            <option>Karnataka</option><option>Kerala</option><option>Madhya Pradesh</option>
+            <option>Maharashtra</option><option>Manipur</option><option>Meghalaya</option>
+            <option>Mizoram</option><option>Nagaland</option><option>Odisha</option>
+            <option>Punjab</option><option>Rajasthan</option><option>Sikkim</option>
+            <option>Tamil Nadu</option><option>Telangana</option><option>Tripura</option>
+            <option>Uttar Pradesh</option><option>Uttarakhand</option>
+            <option>West Bengal</option><option>Delhi</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>PIN Code *</label>
+        <input type="text" id="pincode" placeholder="400001" maxlength="6"/>
+      </div>
+    </div>
+
+    <!-- STEP 3: Payment -->
+    <div class="checkout-section">
+      <h2><span class="step-num">3</span> Payment Method</h2>
+      <div class="payment-options">
+        <label class="payment-option" id="cod-option">
+          <input type="radio" name="payment" value="cod" checked onchange="updatePayment()"/>
+          <div class="payment-content">
+            <i class="fas fa-money-bill-wave"></i>
+            <div>
+              <strong>Cash on Delivery</strong>
+              <small>Pay when your order arrives</small>
+            </div>
+          </div>
+          <span class="payment-tag cod-tag">No extra charge</span>
+        </label>
+
+        <label class="payment-option" id="online-option">
+          <input type="radio" name="payment" value="online" onchange="updatePayment()"/>
+          <div class="payment-content">
+            <i class="fas fa-credit-card"></i>
+            <div>
+              <strong>Online Payment</strong>
+              <small>UPI, Cards, Net Banking, Wallets</small>
+            </div>
+          </div>
+          <span class="payment-tag online-tag">🎉 Extra 30% OFF</span>
+        </label>
+      </div>
+
+      <div class="online-methods" id="onlineMethods" style="display:none">
+        <div class="form-group">
+          <label>Select Method</label>
+          <select id="onlineMethod">
+            <option>UPI (GPay, PhonePe, Paytm)</option>
+            <option>Credit / Debit Card</option>
+            <option>Net Banking</option>
+            <option>Wallet (Paytm, Amazon Pay)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <button class="place-order-btn" onclick="placeOrder()">
+      <i class="fas fa-lock"></i> Place Order Securely
+    </button>
+  </div>
+
+  <!-- RIGHT: ORDER SUMMARY -->
+  <div class="order-summary-col">
+    <div class="summary-box">
+      <h3>Order Summary</h3>
+      <div class="summary-items" id="summaryItems"></div>
+      <div class="summary-line">
+        <span>Subtotal</span>
+        <span>₹<span id="summarySubtotal">0</span></span>
+      </div>
+      <div class="summary-line" id="discountLine" style="display:none;color:var(--accent)">
+        <span>Online Discount (30%)</span>
+        <span>−₹<span id="summaryDiscount">0</span></span>
+      </div>
+      <div class="summary-line">
+        <span>Delivery</span>
+        <span id="deliveryCharge">FREE</span>
+      </div>
+      <div class="summary-total">
+        <span>Total Payable</span>
+        <span>₹<span id="summaryTotal">0</span></span>
+      </div>
+      <div class="you-save" id="youSave" style="display:none">
+        🎉 You're saving <strong>₹<span id="saveAmount">0</span></strong> on this order!
+      </div>
+    </div>
+
+    <div class="secure-badges">
+      <div><i class="fas fa-shield-halved"></i> SSL Secured</div>
+      <div><i class="fas fa-lock"></i> Safe Checkout</div>
+      <div><i class="fas fa-rotate-left"></i> Easy Returns</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ORDER CONFIRMATION MODAL -->
+<div class="modal-overlay" id="confirmModal">
+  <div class="confirm-modal">
+    <div class="confirm-icon"><i class="fas fa-circle-check"></i></div>
+    <h2>Order Placed!</h2>
+    <p>Thank you for shopping with <strong>Dressify</strong> 🎉</p>
+    <div class="order-id">Order ID: <strong id="orderId"></strong></div>
+    <div class="bill-details" id="billDetails"></div>
+    <button class="btn-continue" onclick="continueShopping()">Continue Shopping</button>
+  </div>
+</div>
+
+<script src="js/products.js"></script>
+<script src="js/checkout.js"></script>
+</body>
+</html>
